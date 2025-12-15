@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState } from 'react';
 import logo from './logo.svg';
 import './App.css';
@@ -41,5 +42,33 @@ const App = () => {
     </div>
   );
 };
+=======
+import { useState } from "react";
+import SearchBar from "./components/SearchBar";
+import UserCard from "./components/UserCard";
+import { searchUser } from "./services/githubService";
+
+function App() {
+    const [user, setUser] = useState(null);
+
+    const handleSearch = async (username) => {
+        try {
+            const res = await searchUser(username);
+            setUser(res.data);
+        } catch (err) {
+            console.error(err);
+            setUser(null);
+        }
+    };
+
+    return (
+        <div>
+            <h1>GitHub User Search</h1>
+            <SearchBar onSearch={handleSearch} />
+            <UserCard user={user} />
+        </div>
+    );
+}
+>>>>>>> 43368785a934433a5389f75e885e3e1cb9d3fb3c
 
 export default App;
